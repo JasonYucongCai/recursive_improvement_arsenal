@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <title>IWS | Recursive Agent Workbench</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="IWS arsenal navigation">
+        <div class="brand-row">
+          <div class="brand-mark" aria-hidden="true">IWS</div>
+          <div class="brand-name">
+            <strong>Information Welfare System</strong>
+            <span>Local research workspace</span>
+          </div>
+        </div>
+
+        <div class="sidebar-label">Arsenal</div>
+        <nav class="session-list" aria-label="Recursive improvement workbench">
+          <a class="session-item is-active" href="#overview">
+            <span class="nav-mark" aria-hidden="true"></span>
+            <span>Workbench</span>
+          </a>
+          <a class="session-item" href="#chain">
+            <span class="nav-mark nav-mark-muted" aria-hidden="true"></span>
+            <span>Agent chain</span>
+          </a>
+          <a class="session-item" href="#evidence">
+            <span class="nav-mark nav-mark-muted" aria-hidden="true"></span>
+            <span>Evaluation & feedback</span>
+          </a>
+          <a class="session-item" href="#comparison">
+            <span class="nav-mark nav-mark-muted" aria-hidden="true"></span>
+            <span>Candidate comparison</span>
+          </a>
+          <a class="session-item" href="#boundary">
+            <span class="nav-mark nav-mark-muted" aria-hidden="true"></span>
+            <span>Operating boundary</span>
+          </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+          <div class="local-status">
+            <span class="status-dot" id="service-dot" aria-hidden="true"></span>
+            <span id="service-label">Checking Rust service</span>
+          </div>
+          <p>Loopback only · no LLM or network dependency</p>
+        </div>
+      </aside>
+
+      <section class="workspace">
+        <header class="topbar">
+          <div class="breadcrumbs" aria-label="Breadcrumb">
+            <span>Arsenal</span>
+            <span class="crumb-divider" aria-hidden="true">/</span>
+            <strong>Recursive Improvement</strong>
+          </div>
+          <div class="topbar-actions">
+            <span class="eyebrow">IPP 0.3.0</span>
+            <span class="service-pill">
+              <span class="status-dot" id="top-service-dot" aria-hidden="true"></span>
+              <span id="top-service-label">Offline</span>
+            </span>
+          </div>
+        </header>
+
+        <main class="workspace-panel">
+          <section class="hero" id="overview">
+            <div class="hero-copy">
+              <p class="eyebrow">IWS Arsenal / Rust lifecycle tools</p>
+              <h1>Recursive Agent Workbench</h1>
+              <p class="heading-copy">
+                Generate a complete Rust agent, construct its IPP nodes, test bounded feedback,
+                and register reviewed candidates into a recursive chain.
+              </p>
+              <div class="hero-tags" aria-label="Implementation properties">
+                <span>Rust templates</span>
+                <span>IPP v0.3.0</span>
+                <span>Local only</span>
+                <span>No LLM</span>
+              </div>
+            </div>
+            <div class="hero-mark" aria-hidden="true">
+              <span>RI</span>
+              <small>BUILD<br>REVIEW<br>RECURSE</small>
+            </div>
+          </section>
+
+          <section class="generate-panel" aria-labelledby="generate-title">
+            <div class="generate-orbit" aria-hidden="true">
+              <span class="orbit-core">Γ</span>
+              <span class="orbit-node orbit-one">F</span>
+              <span class="orbit-node orbit-two">Ω</span>
+              <span class="orbit-node orbit-three">Ξ</span>
+            </div>
+            <div class="generate-copy">
+              <p class="eyebrow">One-click construction</p>
+              <h2 id="generate-title">Generate the next agent</h2>
+              <p>
+                The Rust arsenal plans the next chain level, renders reusable templates into
+                <code>runtime\agents</code>, constructs both IPP nodes, and runs static evaluation.
+              </p>
+              <p class="generate-note">
+                Existing candidate files are never overwritten. Agentic/LLM binding remains deferred.
+              </p>
+            </div>
+            <div class="generate-actions">
+              <button class="panel-button primary-panel-button" id="generate-next" type="button" disabled>
+                <span class="button-icon" aria-hidden="true">＋</span>
+                <span>Generate next agent</span>
+              </button>
+              <button class="panel-button" id="preview-plan" type="button" disabled>Preview plan</button>
+            </div>
+          </section>
+
+          <p class="live-status" id="action-status" role="status" aria-live="polite">
+            Connecting to the local Rust arsenal…
+          </p>
+
+          <section class="summary-grid" aria-label="Recursive chain overview">
+            <article class="summary-card">
+              <span class="eyebrow">Deployed chain</span>
+              <strong id="chain-count">--</strong>
+              <span class="summary-note">Explicitly registered agents</span>
+            </article>
+            <article class="summary-card">
+              <span class="eyebrow">Candidates</span>
+              <strong id="candidate-count">--</strong>
+              <span class="summary-note">Generated under this Arsenal</span>
+            </article>
+            <article class="summary-card">
+              <span class="eyebrow">Chain head</span>
+              <strong class="summary-value" id="chain-head">--</strong>
+              <span class="summary-note">Latest reviewed registration</span>
+            </article>
+            <article class="summary-card">
+              <span class="eyebrow">Next level</span>
+              <strong id="next-level">--</strong>
+              <span class="summary-note">Planned from current chain head</span>
+            </article>
+          </section>
+
+          <section class="workflow-section" aria-labelledby="workflow-title">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">Lifecycle</p>
+                <h2 id="workflow-title">Eight-step recursive pathway</h2>
+              </div>
+              <button class="icon-button" id="refresh-status" type="button" aria-label="Refresh chain status" title="Refresh status">↻</button>
+            </div>
+            <ol class="workflow-grid" id="workflow-grid">
+              <li class="workflow-step" data-step="agent_plan"><span class="workflow-number">01</span><strong>Plan</strong><small>Resolve parent and level</small></li>
+              <li class="workflow-step" data-step="agent_generate"><span class="workflow-number">02</span><strong>Generate</strong><small>Write complete Rust bundle</small></li>
+              <li class="workflow-step" data-step="agent_create"><span class="workflow-number">03</span><strong>Construct</strong><small>Load engine and tools nodes</small></li>
+              <li class="workflow-step" data-step="agent_evaluate"><span class="workflow-number">04</span><strong>Evaluate</strong><small>Check IPP and bundle</small></li>
+              <li class="workflow-step" data-step="agent_test"><span class="workflow-number">05</span><strong>Test</strong><small>Run generated Rust and contract tests</small></li>
+              <li class="workflow-step" data-step="agent_improve"><span class="workflow-number">06</span><strong>Improve</strong><small>Bounded patch and retest</small></li>
+              <li class="workflow-step" data-step="agent_deploy"><span class="workflow-number">07</span><strong>Register</strong><small>Human-reviewed chain append</small></li>
+              <li class="workflow-step" data-step="agent_status"><span class="workflow-number">08</span><strong>Status</strong><small>Refresh recursive chain</small></li>
+            </ol>
+          </section>
+
+          <section class="chain-section" id="chain" aria-labelledby="chain-title">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">Workspace</p>
+                <h2 id="chain-title">Agent chain & candidates</h2>
+              </div>
+              <span class="panel-count" id="chain-state-label">Waiting for local service</span>
+            </div>
+            <div class="chain-layout">
+              <div class="chain-panel">
+                <div class="subpanel-heading">
+                  <strong>Recursive chain</strong>
+                  <span class="mono-label" id="chain-source-label">runtime/agents</span>
+                </div>
+                <div class="agent-list" id="agent-list" aria-live="polite">
+                  <div class="empty-card">
+                    <strong>Connecting…</strong>
+                    <span>Start the Rust workbench server to load agent state.</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="selected-panel" id="selected-panel">
+                <div class="selected-empty" id="selected-empty">
+                  <div class="empty-icon" aria-hidden="true">A</div>
+                  <p class="eyebrow">Candidate detail</p>
+                  <h3>No agent selected</h3>
+                  <p>Generate the first candidate or select an existing agent from the chain.</p>
+                </div>
+
+                <div id="agent-detail" hidden>
+                  <div class="selected-heading">
+                    <div>
+                      <p class="eyebrow" id="selected-level">Candidate / level --</p>
+                      <h3 id="selected-agent-id">--</h3>
+                    </div>
+                    <span class="status-pill" id="selected-status">--</span>
+                  </div>
+                  <p class="selected-lineage" id="selected-lineage"></p>
+
+                  <section class="construction-card" aria-labelledby="construction-report-title">
+                    <div class="subpanel-heading">
+                      <strong id="construction-report-title">Constructed IPP nodes</strong>
+                      <span class="mono-label" id="construction-state">Not constructed</span>
+                    </div>
+                    <div class="construction-grid">
+                      <div>
+                        <span>Engine node</span>
+                        <strong id="construction-engine-node">--</strong>
+                        <small id="construction-engine-channels">Channels will appear after construction.</small>
+                      </div>
+                      <div>
+                        <span>Tools node</span>
+                        <strong id="construction-tools-node">--</strong>
+                        <small id="construction-tools-channels">Channels will appear after construction.</small>
+                      </div>
+                    </div>
+                    <div class="construction-meta">
+                      <span>Runtime</span>
+                      <code id="construction-runtime">--</code>
+                      <span>Evaluation</span>
+                      <code id="construction-evaluation">--</code>
+                    </div>
+                  </section>
+
+                  <div class="operation-toolbar" aria-label="Agent lifecycle operations">
+                    <button class="panel-button" id="construct-agent" type="button">Construct</button>
+                    <button class="panel-button" id="evaluate-agent" type="button">Evaluate</button>
+                    <button class="panel-button" id="test-agent" type="button">Test</button>
+                    <button class="panel-button" id="improve-agent" type="button">Improve</button>
+                    <button class="panel-button" id="verify-agent" type="button">Run all checks</button>
+                  </div>
+
+                  <div class="policy-controls">
+                    <label>
+                      Minimum chat policy (ms)
+                      <input id="minimum-latency" type="number" min="1" max="600000" step="1000" value="600000">
+                    </label>
+                    <label>
+                      Max improvement rounds
+                      <input id="improve-iterations" type="number" min="1" max="5" step="1" value="3">
+                    </label>
+                  </div>
+
+                  <div class="deploy-panel">
+                    <div class="deploy-copy">
+                      <strong>Register reviewed candidate</strong>
+                      <span>Registration is explicit; it does not start or execute the agent.</span>
+                    </div>
+                    <label>
+                      Reviewer
+                      <input id="reviewer-name" type="text" maxlength="128" placeholder="reviewer name">
+                    </label>
+                    <label>
+                      Review rationale
+                      <input id="review-rationale" type="text" maxlength="500" placeholder="brief acceptance rationale">
+                    </label>
+                    <label class="confirm-row">
+                      <input id="review-confirm" type="checkbox">
+                      <span>I reviewed this candidate and authorize chain registration.</span>
+                    </label>
+                    <button class="panel-button primary-panel-button" id="deploy-agent" type="button" disabled>
+                      Register in chain
+                    </button>
+                  </div>
+                  <p class="operation-status" id="operation-status" role="status" aria-live="polite"></p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="evidence-section" id="evidence" aria-labelledby="evidence-title">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">Construction report</p>
+                <h2 id="evidence-title">Evaluation & feedback</h2>
+              </div>
+              <span class="panel-count" id="evidence-state-label">Select an agent</span>
+            </div>
+            <div class="evidence-layout">
+              <article class="evidence-card">
+                <div class="subpanel-heading">
+                  <strong>IPP / bundle checks</strong>
+                  <span class="mono-label" id="evaluation-summary">--</span>
+                </div>
+                <ul class="check-list" id="evaluation-list">
+                  <li class="check-placeholder">Evaluation evidence appears here.</li>
+                </ul>
+              </article>
+              <article class="evidence-card">
+                <div class="subpanel-heading">
+                  <strong>Test & improvement rounds</strong>
+                  <span class="mono-label" id="test-summary">--</span>
+                </div>
+                <ul class="check-list" id="test-list">
+                  <li class="check-placeholder">Test feedback appears here.</li>
+                </ul>
+                <div class="round-list" id="improvement-list"></div>
+              </article>
+            </div>
+            <div class="artifact-strip">
+              <div>
+                <p class="eyebrow">Generated artifact bundle</p>
+                <span id="artifact-root">No candidate selected</span>
+              </div>
+              <ul id="artifact-files" class="artifact-files">
+                <li>Files are listed after generation.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section class="comparison-section" id="comparison" aria-labelledby="comparison-title">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">Bundle review</p>
+                <h2 id="comparison-title">Candidate comparison</h2>
+              </div>
+              <span class="panel-count" id="comparison-state-label">Select two candidates</span>
+            </div>
+            <div class="comparison-panel">
+              <p>
+                Compare generated Rust, IPP declarations, manifests, and documentation.
+                Agent identity and parent/level constants are normalized separately from other changes.
+              </p>
+              <div class="comparison-controls">
+                <label>
+                  Candidate A
+                  <select id="compare-agent1" disabled></select>
+                </label>
+                <span aria-hidden="true">vs</span>
+                <label>
+                  Candidate B
+                  <select id="compare-agent2" disabled></select>
+                </label>
+                <button class="panel-button primary-panel-button" id="compare-agents" type="button" disabled>
+                  Compare bundles
+                </button>
+              </div>
+              <p class="operation-status" id="comparison-status" role="status" aria-live="polite">
+                Generate at least two candidates to compare their bundles.
+              </p>
+              <div class="comparison-summary" id="comparison-summary" hidden></div>
+              <div class="comparison-results" id="comparison-results" aria-live="polite">
+                <p class="check-placeholder">Comparison results will appear here.</p>
+              </div>
+            </div>
+          </section>
+
+          <section class="boundary-section" id="boundary" aria-labelledby="boundary-title">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">System boundary</p>
+                <h2 id="boundary-title">Local construction, external agency</h2>
+              </div>
+            </div>
+            <div class="boundary-grid">
+              <p>
+                The Rust workbench generates real source and IPP files, constructs their
+                declared node models, evaluates invariants, records feedback, and registers
+                reviewed candidates. It performs no LLM call or arbitrary shell execution.
+              </p>
+              <p>
+                Test and latency checks are explicit local policy fixtures, not a performance
+                guarantee. IPP v0.3.0 does not promise monotonic improvement; rejected
+                reconstruction leaves the previous deployed chain entry unchanged.
+              </p>
+            </div>
+          </section>
+        </main>
+
+        <footer class="footer">
+          IWS Recursive Improvement Arsenal · Rust loopback service · IPP v0.3.0 · Agentic integration deferred
+        </footer>
+      </section>
+
+      <aside class="details-panel" aria-label="Arsenal action reference">
+        <div class="details-heading">
+          <span>Arsenal interface</span>
+          <span class="mono-label">8 ACTIONS</span>
+        </div>
+        <section class="runtime-card">
+          <div class="runtime-card-top">
+            <div class="runtime-icon" aria-hidden="true">Γ</div>
+            <span class="runtime-badge"><span class="status-dot"></span>RUST / LOCAL</span>
+          </div>
+          <h2>Recursive construction surface</h2>
+          <p>The same typed operations are exposed through the IWS ToolProvider and local JSON API.</p>
+          <div class="runtime-divider"></div>
+          <ol class="action-reference">
+            <li><code>agent_plan</code><span>Choose parent, level, target path</span></li>
+            <li><code>agent_generate</code><span>Render complete Rust bundle</span></li>
+            <li><code>agent_create</code><span>Construct engine + tools nodes</span></li>
+            <li><code>agent_evaluate</code><span>IPP and artifact invariants</span></li>
+            <li><code>agent_test</code><span>Pipeline + policy feedback</span></li>
+            <li><code>agent_improve</code><span>Bounded patch / rebuild / retest</span></li>
+            <li><code>agent_deploy</code><span>Reviewed chain registration</span></li>
+            <li><code>agent_status</code><span>Current chain and candidates</span></li>
+          </ol>
+        </section>
+        <section class="details-section">
+          <div class="details-section-title">
+            <span>Protocol guardrails</span>
+            <span class="mono-label">V0.3.0</span>
+          </div>
+          <ul class="legend-list">
+            <li><span class="legend-dot passed"></span><span>Scope-bounded generation</span></li>
+            <li><span class="legend-dot pending"></span><span>Explicit review before registration</span></li>
+            <li><span class="legend-dot failed"></span><span>Rejected candidate is not committed</span></li>
+          </ul>
+        </section>
+        <p class="panel-disclaimer">
+          No child agent is dynamically loaded or activated. Tests run Cargo only for template-verified source.
+        </p>
+      </aside>
+    </div>
+  </body>
+</html>

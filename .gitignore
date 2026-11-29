@@ -1,0 +1,7 @@
+# Rust build output at any level in this Arsenal.
+target/
+
+# Generator-created workspaces and local Cargo runtime state.
+/runtime/agents/
+/runtime/build-cache/
+/runtime/cargo-home/

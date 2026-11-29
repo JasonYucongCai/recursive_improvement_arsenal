@@ -1,0 +1,121 @@
+{
+  "$schema": "https://ipp-spec.org/v0.3.0/schema.json",
+  "ipp_version": "0.3.0",
+  "node_id": "iws-recursive-improvement",
+  "channels": [
+    {
+      "channel_id": "agent_lifecycle",
+      "ipp_object": {
+        "input": {
+          "logical_type": "recursive_improvement.action.request",
+          "description": "Typed request routed to one of the eight Rust recursive-agent lifecycle actions.",
+          "core_flow": {
+            "payload": {},
+            "metadata": {},
+            "control_status": {}
+          },
+          "accommodation": {
+            "routing": {},
+            "policies_qos": {}
+          },
+          "template": {
+            "schema": {
+              "type": "object",
+              "required": ["action"],
+              "properties": {
+                "action": {
+                  "enum": [
+                    "agent_plan",
+                    "agent_generate",
+                    "agent_create",
+                    "agent_evaluate",
+                    "agent_test",
+                    "agent_improve",
+                    "agent_deploy",
+                    "agent_status"
+                  ]
+                },
+                "args": {
+                  "type": "object"
+                }
+              },
+              "additionalProperties": false
+            }
+          }
+        },
+        "process": {
+          "description": "Dispatch one typed local Rust arsenal operation. Generation is template-bounded; no LLM or shell action is invoked."
+        },
+        "output": {
+          "logical_type": "recursive_improvement.action.result",
+          "description": "Typed plan, generated-file, construction, evaluation, test, improvement, deployment, or status result.",
+          "core_flow": {
+            "payload": {},
+            "metadata": {},
+            "control_status": {}
+          },
+          "accommodation": {
+            "routing": {},
+            "policies_qos": {}
+          },
+          "template": {
+            "schema": {
+              "type": "object"
+            }
+          }
+        },
+        "activation": {
+          "mode": "manual"
+        }
+      },
+      "ipp_executor": {
+        "integrity": {
+          "checksum_algorithm": "sha256",
+          "signature_required": false,
+          "verification_endpoint": null,
+          "payload_validation_schema": null
+        },
+        "policy": {
+          "max_cost_per_call_usd": 0,
+          "max_latency_ms": 30000,
+          "rate_limit_rps": 0,
+          "security_clearance": "local",
+          "retry_policy": {
+            "max_retries": 0,
+            "backoff_strategy": "constant"
+          }
+        },
+        "provenance": {
+          "audit_level": "summary",
+          "log_endpoint": "local://recursive-improvement/lifecycle",
+          "chain_of_custody": false
+        },
+        "error_handling": {
+          "fallback_nodes": [],
+          "circuit_breaker": {
+            "failure_threshold": 3,
+            "recovery_timeout_ms": 1000
+          },
+          "escalation_policy": {
+            "max_escalation_depth": 1,
+            "escalation_delay_ms": 0
+          }
+        },
+        "edge_capabilities": {
+          "upstream_compatible": [],
+          "downstream_compatible": [],
+          "routing_modes": ["unicast"],
+          "constraint_envelope": {
+            "max_parallel_edges": 1,
+            "acknowledgment": "unsupported",
+            "backpressure_modes": ["drop"],
+            "resolution_policy": "open"
+          }
+        }
+      }
+    }
+  ],
+  "internal_topology": {
+    "edges": []
+  }
+}

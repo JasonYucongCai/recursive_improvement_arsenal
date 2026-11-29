@@ -1,0 +1,19 @@
+[package]
+name = "iws-recursive-improvement"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+description = "Bounded IPP v0.3.0 recursive-improvement workflow tools for IWS"
+
+[workspace]
+
+[dependencies]
+axum = "0.8"
+async-trait = "0.1"
+iws-agent-tools = { path = "../../../IWS_Agent/IWS_IPP_Agent_basic_tools" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["macros", "net", "rt-multi-thread"] }
+
+[lints.rust]
+unsafe_code = "forbid"
