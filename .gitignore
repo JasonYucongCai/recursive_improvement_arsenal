@@ -2,6 +2,17 @@
 target/
 
 # Generator-created workspaces and local Cargo runtime state.
-/runtime/agents/
-/runtime/build-cache/
-/runtime/cargo-home/
+/runtime/
+
+# Python runtime.
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+env/
+
+# Environment / secrets.
+.env
+.env.*
+!.env.example
